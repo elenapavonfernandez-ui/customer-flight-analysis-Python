@@ -1,130 +1,122 @@
-# Análisis lealtad aerolínea
+# ✈️ Airline Loyalty Program Analysis
 
-Este proyecto tiene como objetivo analizar el comportamiento y las características de los clientes de un programa de fidelización de una aerolínea. A través del estudio de datos (actividad de vuelos y datos demográficos), se busca comprender mejor a los clientes para implementar mejoras y orientar los esfuerzos estratégicos de manera más precisa.
+This project analyzes the behavior and profile of the customers in an airline's loyalty program. By studying flight activity and demographic data, the goal is to understand customers better so the airline can improve the program and focus its strategic efforts more precisely.
 
-## 📌 Índice
+## 📌 Contents
 
-- Descripción del Proyecto
-- Datos Utilizados
-- Objetivos del Análisis
-- Requisitos y Tecnologías
-- Estructura del Repositorio
-- Instrucciones de Uso
-- Tareas del Proyecto
-- Visualizaciones Solicitadas
-- Autoría
-- Funcionamiento 
+- Project overview
+- Data
+- Analysis goals
+- Tech stack
+- Repository structure
+- How to run it
+- Project tasks
+- Walkthrough
+- Author
 
-## 📝 Descripción del Proyecto
+## 📝 Project overview
 
-Este repositorio forma parte del Módulo 3 del curso de Data Analyst. El objetivo principal es realizar un análisis exploratorio, limpieza y visualización de datos provenientes de un programa de lealtad de una aerolínea.
+Module 3 project of the Adalab Data Analytics Bootcamp: exploratory analysis, cleaning and visualization of data from an airline loyalty program.
 
-Incluye la carga, unión, limpieza y análisis de dos bases de datos:
+It covers loading, merging, cleaning and analyzing two datasets:
 
-Actividad de vuelos y puntos acumulados/redimidos.
+- Flight activity and points earned/redeemed.
+- Customer demographics and loyalty membership.
 
-Información demográfica y de fidelidad de los clientes.
+## 📂 Data
 
-## 📂 Datos Utilizados
+Two CSV files:
 
-El dataset está compuesto por dos archivos CSV:
+1️⃣ **Customer Flight Activity.csv**: monthly flight activity per customer.
 
-1️⃣ Customer Flight Analysis.csv
-Contiene registros mensuales de actividad aérea de los clientes
+2️⃣ **Customer Loyalty History.csv**: demographic and membership data.
 
-2️⃣ Customer Loyalty History.csv
-Incluye datos demográficos y de membresía.
+## 🎯 Analysis goals
 
+- Understand the airline's customers to steer the loyalty program strategically.
+- Identify patterns in flight activity and points usage.
+- Explore differences between demographic profiles, education levels, salaries and card types.
+- Spot opportunities to improve the loyalty program.
 
+## 🛠️ Tech stack
 
-## 🎯 Objetivos del Análisis
-
-- Conocer mejor a los clientes de la aerolínea para orientar estratégicamente los esfuerzos del programa de fidelización.
-- Identificar patrones en la actividad de vuelos y uso de puntos.
-- Explorar diferencias entre perfiles demográficos, niveles educativos, salarios y tipos de tarjeta.
-- Detectar oportunidades de mejora en el programa de lealtad.
-
-## 🛠️ Requisitos y Tecnologías
-
-**Librerías utilizadas**
+**Libraries**
 - pandas
 - numpy
 - seaborn
 - matplotlib
 
-**Entorno**
+**Environment**
 - VS Code
 - Jupyter Notebook
 - Git / GitHub
 
-## 📁 Estructura del Repositorio
+## 📁 Repository structure
 
+```
 ├── data/
-│   ├── Customer Flight Analysis.csv
+│   ├── Customer Flight Activity.csv
 │   ├── Customer Loyalty History.csv
-│
+│   └── df_clientes_vuelos_visualizacion.csv   # Clean, merged dataset
 ├── notebooks/
-│   ├── 01_exploracion.ipynb
-│   ├── 03_visualizaciones.ipynb
-│   ├── df_clientes_vuelos_visualización.ipynb
-│
+│   ├── 01_exploracion.ipynb      # EDA and cleaning
+│   └── 02_visualizacion.ipynb    # Visualizations
 ├── imagenes/
-│
-├── README.md
+└── README.md
+```
 
+## ▶️ How to run it
 
-## ▶️ Instrucciones de Uso
+Open the notebooks in order:
 
-
-Ejecutar los notebooks:
-
+```
 jupyter notebook
+```
 
+## 📊 Project tasks
 
-Explorar los scripts de la carpeta /src
-(limpieza, funciones auxiliares, procesamiento, etc.)
+**Phase 1: Exploration and cleaning**
+- Initial analysis: nulls, data types, statistics, duplicates.
+- Efficient merge of both datasets on `Loyalty Number`.
+- Cleaning: type conversion, imputing or dropping nulls, consistency checks.
 
-## 📊 Tareas del Proyecto
-**Fase 1: Exploración y Limpieza**
-- Análisis inicial: nulos, tipos de datos, estadísticas, duplicados.
-- Unión eficiente de los datasets por Loyalty Number.
-- Limpieza: conversión de tipos, imputación o eliminación de nulos, validación de consistencia.
+**Phase 2: Visualization**
+Answer these questions with charts:
+- Distribution of flights booked per month.
+- Relationship between distance flown and points earned.
+- Customer distribution by province/state.
+- Average salary by education level.
+- Share of each loyalty card type.
+- Customer distribution by marital status and gender.
 
-**Fase 2: Visualización**
-Responder mediante visualizaciones a:
-- Distribución de vuelos reservados por mes.
-- Relación entre distancia volada y puntos acumulados.
-- Distribución de clientes por provincia/estado.
-- Comparación de salario promedio por nivel educativo.
-- Proporción de tipos de tarjeta de fidelidad.
-- Distribución de clientes según estado civil y género.
+## 🔍 Walkthrough
 
-## 👤 Autoría
+The project starts with `01_exploracion.ipynb`, which imports the libraries needed for the EDA.
 
-Proyecto realizado como parte del Módulo 3 del curso Data Analyst por **Elena Pavón Fernández**
+**Phase 1:** explore the CSVs to understand them and find which columns need cleaning.
 
+![Preview of one of the CSVs](imagenes/image-1.png)
+*Figure 1: preview of one of the CSVs*
 
-## Funcionamiento.
+- Exploration methods used: `.head()`, `.size`, `.shape`, `.unique()`...
+- I found a category in the `Education` column with no data and decided to impute it using the average of the medians of the categories immediately above and below.
+- Salaries are highly dispersed.
 
-El proyecto comienza con el ipynb de 01_exploracion. 
-Arranca importando las librerías que van a ser necesarias para el EDA.  
-- Fase uno: explorar los csv para conocerlos y ver qué columna o columnas pueden necesitar limpieza. 
+Salary boxplot before the correction:
 
-![alt text](image-1.png)
-Imagen 1: Visualización de uno de los CSV
-- Para explorarlo vamos a usar métodos como: .head(), .size(), .shape(), .unique()... 
-- Durante el proceso observo que tenemos una categoría dentro de la columna Education sin ningún dato y decido imputarlos calculando la media entre las medianas de las categorias superior e inferior de la misma.
-- Los salarios están muy dispersos. 
-Boxplot Salary antes de la corrección:
-![alt text](image.png)
+![Salary boxplot](imagenes/image.png)
 
-- **La fase de visualización es bastante interesante y esclarecedora**
-![alt text](image-2.png)
-Gráfico que muestra la relación absolutamente proporcional entre distancia volada y puntos acumulados
+**Phase 2:** the visualizations turned out to be very revealing.
 
-![alt text](image-3.png)
-Gráfico que muestra la cantidad de clientes según género y estado civil
+![Distance flown vs points earned](imagenes/image-2.png)
+*Perfectly proportional relationship between distance flown and points earned*
 
-![alt text](image-4.png)
-Gráfica que muestra la evolución de reserva de vuelos durante el año, mostrando la diferencia entre dos años. 
+![Customers by gender and marital status](imagenes/image-3.png)
+*Number of customers by gender and marital status*
 
+![Flight bookings over the year](imagenes/image-4.png)
+*Flight bookings throughout the year, comparing two years*
+
+## 👤 Author
+
+Module 3 project of the Data Analytics course by **Elena Pavón Fernández**.
